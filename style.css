@@ -1,19 +1,57 @@
+/* Base: faz largura e altura incluírem borda e preenchimento, evitando quebras de layout */
+* {
 * { box-sizing: border-box; }
+/* Página inteira: fonte padrão, fundo verde bem claro e cor do texto */
+body {
 body { margin:0; font-family: Arial, Helvetica, sans-serif; background:#eef6f3; color:#17332b; }
+/* Coluna central: limita a largura e centraliza o conteúdo na tela */
+main {
 main { max-width: 760px; margin: 0 auto; padding: 40px 20px 56px; }
+/* Selo "100% gratuito": pílula verde no topo da página */
+.badge {
 .badge { display:inline-block; background:#d9f2e4; color:#11613f; padding:7px 12px; border-radius:999px; font-size:14px; font-weight:700; }
+/* Título "VagaSegura": grande e com letras um pouco mais juntas */
+h1 {
 h1 { font-size:44px; margin:18px 0 10px; letter-spacing:-1px; }
+/* Texto de apresentação abaixo do título */
+.lead {
 .lead { font-size:19px; line-height:1.55; color:#3d5a51; }
+/* Card branco principal, com cantos arredondados e sombra suave */
+.card {
 .card { background:#fff; border-radius:20px; padding:24px; box-shadow:0 12px 32px rgba(23,51,43,.10); margin-top:28px; }
+/* Rótulo do campo de texto */
+label {
 label { font-weight:700; display:block; margin-bottom:10px; }
+/* Campo onde a pessoa cola o link ou texto da vaga */
+textarea {
 textarea { width:100%; min-height:130px; border:2px solid #cfe2da; border-radius:14px; padding:14px; font-size:16px; resize:vertical; }
+/* Botão verde de verificar, ocupando toda a largura do card */
+button {
 button { width:100%; margin-top:16px; border:0; border-radius:14px; padding:16px; background:#0f7a4d; color:#fff; font-size:17px; font-weight:700; cursor:pointer; }
+/* Texto pequeno de aviso dentro do card */
+.hint {
 .hint { font-size:14px; color:#61776f; line-height:1.5; }
+/* Área do resultado: escondida até a pessoa clicar em verificar */
+#result {
 #result { display:none; margin-top:22px; border-radius:16px; padding:18px; line-height:1.55; }
+/* Resultado de risco alto: fundo avermelhado */
+#result.high {
 #result.high { display:block; background:#fff1f0; border:1px solid #f3b7b1; }
+/* Resultado sem sinais conhecidos: fundo esverdeado */
+#result.low {
 #result.low { display:block; background:#edf9f1; border:1px solid #a9dcc0; }
+/* Grade dos cards educativos: se adapta à largura da tela */
+.signals {
 .signals { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin-top:22px; }
+/* Cada card educativo individual */
+.signal {
 .signal { background:#fff; border-radius:16px; padding:18px; }
+/* Pergunta em destaque dentro do card educativo */
+.signal strong {
 .signal strong { display:block; margin-bottom:7px; }
+/* Explicação curta dentro do card educativo */
+.signal span {
 .signal span { color:#526b62; line-height:1.45; font-size:15px; }
+/* Rodapé com a limitação do projeto */
+footer {
 footer { color:#61776f; font-size:14px; margin-top:28px; line-height:1.5; }

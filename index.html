@@ -1,51 +1,78 @@
 <!doctype html>
 <html lang="pt-BR">
+<!-- Cabeçalho do documento: configurações que o navegador lê antes de mostrar a página -->
 <head>
+<!-- charset: permite acentos e cedilha sem quebrar o texto -->
 <meta charset="utf-8">
+<!-- viewport: faz a página se ajustar à largura do celular -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Título que aparece na aba do navegador -->
 <title>VagaSegura — verifique sinais de alerta em vagas</title>
+<!-- Liga este HTML ao arquivo de estilos separado (style.css) -->
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<!-- Conteúdo principal da página -->
 <main>
+    <!-- Selo de gratuidade: decisão do projeto de não cobrar de quem procura vaga -->
   <span class="badge">100% gratuito para quem procura vaga</span>
+    <!-- Nome do projeto (título principal) -->
   <h1>VagaSegura</h1>
+    <!-- Texto de apresentação: explica em uma frase para que serve o site -->
   <p class="lead">Recebeu uma vaga de estágio ou emprego e ficou na dúvida? Cole o link ou o texto aqui e confira os sinais de alerta antes de clicar, pagar ou enviar seus dados.</p>
 
+    <!-- Card principal: onde a pessoa cola a vaga e pede a verificação -->
   <section class="card">
+        <!-- Rótulo ligado ao campo pelo atributo for="job" -->
     <label for="job">Link ou texto da vaga</label>
+        <!-- Campo de texto grande: recebe o link ou o texto da vaga suspeita -->
     <textarea id="job" placeholder="Ex.: Para agendar a entrevista, crie uma conta no banco indicado e envie o código de verificação..."></textarea>
+        <!-- Botão que dispara a verificação (o JavaScript escuta o clique pelo id) -->
     <button id="check" type="button">Verificar sinais de alerta</button>
+        <!-- Aviso de que esta versão ainda é um protótipo visual -->
     <p class="hint">Protótipo visual: esta versão só demonstra a tela e três regras simples no navegador. A versão do projeto vai rodar as regras no back-end em Python.</p>
+        <!-- Área do resultado: começa vazia e o JavaScript preenche após a verificação -->
     <div id="result" aria-live="polite"></div>
   </section>
 
+    <!-- Cards educativos: os três sinais de alerta mais importantes -->
   <section class="signals">
     <div class="signal"><strong>Pediu Pix ou taxa?</strong><span>Processo seletivo sério não cobra para você avançar.</span></div>
     <div class="signal"><strong>Pediu conta em banco?</strong><span>Agendar entrevista não exige abrir conta financeira.</span></div>
     <div class="signal"><strong>Pediu código ou senha?</strong><span>Nunca compartilhe código de verificação com recrutador.</span></div>
   </section>
 
+    <!-- Rodapé: limitação honesta do projeto, sem prometer garantia de segurança -->
   <footer>O VagaSegura aponta sinais de risco; ele não garante que uma vaga é segura. Na dúvida, confira sempre dentro da plataforma oficial.</footer>
 </main>
+<!-- JavaScript temporário de demonstração.
+     As regras de verdade vão rodar no back-end em Python com Flask;
+     este script só mostra como a tela vai se comportar. -->
 <script>
+  // Regras de demonstração: palavras que indicam cada sinal de alerta
   const rules = [
     { words: ["pix", "taxa", "pagamento", "pague"], label: "Pedido de Pix, taxa ou pagamento" },
     { words: ["crie uma conta", "criar conta", "conta no banco", "conta em banco"], label: "Pedido para criar conta em banco" },
     { words: ["código de verificação", "codigo de verificacao", "senha"], label: "Pedido de código de verificação ou senha" }
   ];
+  // Quando a pessoa clica no botão, roda a verificação abaixo
   document.querySelector("#check").addEventListener("click", () => {
+    // Pega o texto digitado e deixa tudo em minúsculas para comparar sem erro
     const text = document.querySelector("#job").value.toLowerCase();
+    // Mantém só as regras em que alguma palavra aparece no texto
     const found = rules.filter(rule => rule.words.some(word => text.includes(word)));
     const result = document.querySelector("#result");
+    // Caso 1: campo vazio, pede para colar a vaga primeiro
     if (!text.trim()) {
       result.className = "low";
       result.innerHTML = "<strong>Cole primeiro o link ou texto da vaga.</strong>";
+    // Caso 2: achou sinal de alerta, mostra risco alto e lista os motivos
     } else if (found.length) {
       result.className = "high";
       result.innerHTML = "<strong>Risco alto — pare e confira.</strong><ul>" +
         found.map(rule => "<li>" + rule.label + "</li>").join("") +
         "</ul>Não pague, não crie conta e não envie código. Volte à plataforma oficial.";
+    // Caso 3: nenhum sinal conhecido, avisa sem garantir que a vaga é segura
     } else {
       result.className = "low";
       result.innerHTML = "<strong>Nenhum destes três sinais apareceu.</strong><br>Isso não garante que a vaga é segura; confira a empresa e o domínio do link.";

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VagaSegura — verifique sinais de alerta em vagas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <span class="badge">100% gratuito para quem procura vaga</span>
+  <h1>VagaSegura</h1>
+  <p class="lead">Recebeu uma vaga de estágio ou emprego e ficou na dúvida? Cole o link ou o texto aqui e confira os sinais de alerta antes de clicar, pagar ou enviar seus dados.</p>
+
+  <section class="card">
+    <label for="job">Link ou texto da vaga</label>
+    <textarea id="job" placeholder="Ex.: Para agendar a entrevista, crie uma conta no banco indicado e envie o código de verificação..."></textarea>
+    <button id="check" type="button">Verificar sinais de alerta</button>
+    <p class="hint">Protótipo visual: esta versão só demonstra a tela e três regras simples no navegador. A versão do projeto vai rodar as regras no back-end em Python.</p>
+    <div id="result" aria-live="polite"></div>
+  </section>
+
+  <section class="signals">
+    <div class="signal"><strong>Pediu Pix ou taxa?</strong><span>Processo seletivo sério não cobra para você avançar.</span></div>
+    <div class="signal"><strong>Pediu conta em banco?</strong><span>Agendar entrevista não exige abrir conta financeira.</span></div>
+    <div class="signal"><strong>Pediu código ou senha?</strong><span>Nunca compartilhe código de verificação com recrutador.</span></div>
+  </section>
+
+  <footer>O VagaSegura aponta sinais de risco; ele não garante que uma vaga é segura. Na dúvida, confira sempre dentro da plataforma oficial.</footer>
+</main>
+<script>
+  const rules = [
+    { words: ["pix", "taxa", "pagamento", "pague"], label: "Pedido de Pix, taxa ou pagamento" },
+    { words: ["crie uma conta", "criar conta", "conta no banco", "conta em banco"], label: "Pedido para criar conta em banco" },
+    { words: ["código de verificação", "codigo de verificacao", "senha"], label: "Pedido de código de verificação ou senha" }
+  ];
+  document.querySelector("#check").addEventListener("click", () => {
+    const text = document.querySelector("#job").value.toLowerCase();
+    const found = rules.filter(rule => rule.words.some(word => text.includes(word)));
+    const result = document.querySelector("#result");
+    if (!text.trim()) {
+      result.className = "low";
+      result.innerHTML = "<strong>Cole primeiro o link ou texto da vaga.</strong>";
+    } else if (found.length) {
+      result.className = "high";
+      result.innerHTML = "<strong>Risco alto — pare e confira.</strong><ul>" +
+        found.map(rule => "<li>" + rule.label + "</li>").join("") +
+        "</ul>Não pague, não crie conta e não envie código. Volte à plataforma oficial.";
+    } else {
+      result.className = "low";
+      result.innerHTML = "<strong>Nenhum destes três sinais apareceu.</strong><br>Isso não garante que a vaga é segura; confira a empresa e o domínio do link.";
+    }
+  });
+</script>
+</body>
+</html>

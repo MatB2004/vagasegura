@@ -1,18 +1,18 @@
 # VagaSegura
 
-Um verificador de vagas suspeitas para quem está procurando o primeiro estágio e recebe dezenas de e-mails, alertas e links de processos seletivos.
+Um verificador de vagas suspeitas para quem está procurando estágio ou emprego e recebe dezenas de e-mails, alertas e links de processos seletivos.
 
 ## O problema
 
-Quem procura estágio recebe muitas mensagens de plataformas diferentes: alertas de vagas, confirmações de candidatura, questionários, entrevistas e prazos. No meio de tudo isso, também aparecem golpes disfarçados de processo seletivo, pedindo Pix, taxa, código de verificação, documento sensível ou até a criação de uma conta em um banco desconhecido para "agendar uma entrevista com o RH".
+Quem procura uma oportunidade de estágio ou de trabalho recebe muitas mensagens de plataformas diferentes: alertas de vagas, confirmações de candidatura, questionários, entrevistas e prazos. No meio de tudo isso, também aparecem golpes disfarçados de processo seletivo, pedindo Pix, taxa, código de verificação, documento sensível ou até a criação de uma conta em um banco desconhecido para "agendar uma entrevista com o RH".
 
-Eu quase caí em um golpe assim. Percebi a tempo, mas fiquei pensando: quantas pessoas, na ansiedade de conseguir a primeira oportunidade, acabam clicando, pagando ou enviando dados sem perceber os sinais?
+Eu quase caí em um golpe assim. Percebi a tempo, mas fiquei pensando: quantas pessoas, na ansiedade de conseguir uma oportunidade, acabam clicando, pagando ou enviando dados sem perceber os sinais?
 
 O VagaSegura nasce para ajudar nessa hora.
 
 ## O que o projeto faz
 
-A pessoa cola o link e/ou o texto de uma vaga ou e-mail suspeito e o sistema:
+A pessoa cola o link e/ou o texto de uma vaga de estágio ou emprego, ou de um e-mail suspeito sobre uma oportunidade, e o sistema:
 
 1. Extrai o domínio do link e confere se ele combina com plataformas oficiais conhecidas, como Gupy, Catho, Pandapé/InfoJobs, LinkedIn, Indeed, Sólides e Inhire.
 2. Procura sinais de alerta no texto, como:
